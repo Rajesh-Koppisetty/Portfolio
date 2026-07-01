@@ -1,0 +1,103 @@
+:root {
+  /* Dark-Only Theme Variables */
+  --primary-color: #3b82f6;
+  --secondary-color: #8b5cf6;
+  --accent-color: #22d3ee;
+  --bg-color: #0F172A;
+  --card-bg: rgba(15, 23, 42, 0.55);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text-color: #F1F5F9;
+  --text-muted: #94A3B8;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --glow-color: rgba(59, 130, 246, 0.25);
+
+  --transition-speed: 0.3s;
+}
+
+/* Also apply on [data-theme="dark"] to keep compatibility */
+[data-theme="dark"] {
+  --primary-color: #3b82f6;
+  --secondary-color: #8b5cf6;
+  --accent-color: #22d3ee;
+  --bg-color: #0F172A;
+  --card-bg: rgba(15, 23, 42, 0.55);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text-color: #F1F5F9;
+  --text-muted: #94A3B8;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --glow-color: rgba(59, 130, 246, 0.25);
+}
+
+/* Base style resets */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+/* =============================================
+   DARK MODE TEXT COLOR OVERRIDES
+   Force all Bootstrap and browser-default text 
+   to be readable on dark backgrounds.
+   ============================================= */
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-color);
+}
+
+/* Paragraphs and body text */
+p, span, li, label, td, th {
+  color: var(--text-color);
+}
+
+/* Bootstrap .text-muted override */
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* Bootstrap text-dark override */
+.text-dark {
+  color: var(--text-color) !important;
+}
+
+/* Anchor links */
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color var(--transition-speed) ease;
+}
+
+a:hover {
+  color: var(--accent-color);
+}
+
+/* Bootstrap alert-success override for dark background */
+.alert-success {
+  background-color: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.25);
+  color: #4ade80;
+}
+
+/* Bootstrap border utility override */
+.border-bottom, .border-top, .border {
+  border-color: var(--card-border) !important;
+}
+
+/* Bootstrap form floating labels readability */
+.form-control, .form-select {
+  color: var(--text-color);
+  background-color: rgba(255, 255, 255, 0.03);
+  border-color: var(--card-border);
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+}
+
+/* Text white-50 (used in Loading.jsx) */
+.text-white-50 {
+  color: rgba(255, 255, 255, 0.5) !important;
+}

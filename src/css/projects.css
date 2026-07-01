@@ -1,0 +1,80 @@
+.projects-section {
+  position: relative;
+}
+
+.project-card {
+  border: 1px solid var(--card-border);
+  transition: all var(--transition-speed) ease;
+}
+
+.project-img-container {
+  border-bottom: 1px solid var(--card-border);
+}
+
+.project-img {
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.project-card:hover .project-img {
+  transform: scale(1.06);
+}
+
+/* Glassmorphic hover overlay */
+.project-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 2;
+}
+
+.project-card:hover .project-overlay {
+  opacity: 1;
+}
+
+.btn-overlay-link {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text-color);
+  box-shadow: var(--glass-shadow);
+  transition: all var(--transition-speed) ease;
+}
+
+.btn-overlay-link:hover {
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-color: transparent;
+  box-shadow: 0 8px 20px var(--glow-color);
+}
+
+/* Tech badges */
+.tech-badge {
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border-radius: 20px;
+  background: var(--glow-color);
+  border: 1px solid var(--card-border);
+  color: var(--primary-color);
+  letter-spacing: 0.5px;
+}
+
+[data-theme="dark"] .tech-badge {
+  color: var(--accent-color);
+}
+
+@media (max-width: 767px) {
+  /* On mobile, overlays don't show, buttons are rendered at the card bottom */
+  .project-overlay {
+    display: none !important;
+  }
+}

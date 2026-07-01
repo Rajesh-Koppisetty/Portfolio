@@ -1,0 +1,61 @@
+.contact-section {
+  position: relative;
+}
+
+.contact-form-card {
+  padding: 40px;
+}
+
+/* Custom inputs styling */
+.custom-input {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--card-border) !important;
+  color: var(--text-color) !important;
+  transition: all var(--transition-speed) ease !important;
+}
+
+.custom-input:focus {
+  background: var(--card-bg) !important;
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 12px var(--glow-color) !important;
+}
+
+.form-floating > label {
+  color: var(--text-muted) !important;
+  transition: all var(--transition-speed) ease;
+}
+
+.form-floating > .custom-input:focus ~ label,
+.form-floating > .custom-input:not(:placeholder-shown) ~ label {
+  color: var(--primary-color) !important;
+}
+
+/* Invalid validations */
+.custom-input.is-invalid {
+  border-color: #ef4444 !important;
+}
+
+.custom-input.is-invalid:focus {
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.25) !important;
+}
+
+.invalid-feedback {
+  color: #ef4444;
+  font-size: 0.8rem;
+}
+
+.map-container {
+  transition: all var(--transition-speed) ease;
+}
+
+.map-container:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--glass-shadow);
+  border-color: var(--primary-color) !important;
+}
+
+@media (max-width: 576px) {
+  .contact-form-card {
+    padding: 25px;
+  }
+}

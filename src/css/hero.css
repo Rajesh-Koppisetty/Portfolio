@@ -1,0 +1,95 @@
+.hero-section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Background Glowing Blobs */
+.blob {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  filter: blur(90px);
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.28;
+  animation: blob-float 12s infinite alternate ease-in-out;
+}
+
+.blob-primary {
+  background: radial-gradient(circle, var(--primary-color) 0%, rgba(37, 99, 235, 0) 70%);
+  top: -100px;
+  left: -100px;
+}
+
+.blob-secondary {
+  background: radial-gradient(circle, var(--secondary-color) 0%, rgba(124, 58, 237, 0) 70%);
+  bottom: -150px;
+  right: -50px;
+  animation-delay: 3s;
+}
+
+@keyframes blob-float {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(50px, -30px) scale(1.1);
+  }
+  100% {
+    transform: translate(-20px, 40px) scale(0.9);
+  }
+}
+
+/* Typing animation cursor styling */
+.typing-cursor {
+  font-weight: 200;
+  color: var(--secondary-color);
+  animation: cursor-blink 0.8s infinite;
+  margin-left: 4px;
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* Social Buttons */
+.social-icon-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text-color);
+  box-shadow: var(--glass-shadow);
+  transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(8px);
+}
+
+.social-icon-btn:hover {
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-color: transparent;
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px var(--glow-color);
+}
+
+/* SVG illustrations container adjustments */
+.hero-svg-wrapper {
+  max-width: 450px;
+  filter: drop-shadow(0 15px 30px var(--shadow-color));
+}
+
+@media (max-width: 991px) {
+  .hero-section {
+    padding-top: 100px;
+    padding-bottom: 50px;
+  }
+  .name {
+    font-size: 2.5rem !important;
+  }
+  .typing-wrapper {
+    font-size: 1.4rem !important;
+  }
+}
